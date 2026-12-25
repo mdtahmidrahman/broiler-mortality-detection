@@ -1,0 +1,3 @@
+exp_id,model,total_params_M,trainable_params_M,test_macro_f1,test_bal_acc,test_precision,test_recall,ms_per_clip,best_epoch
+E3_concat_dwconv_bilstm,Concat-DWConv-bilstm-kin=False,11.77,11.08,0.9553,0.9638,0.948,0.9638,6.22,4
+E4_concat_dwconv_mha_transformer,Concat-DWConv-transformer-kin=False,12.43,11.75,0.9381,0.9525,0.9273,0.9525,8.27,1

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BroilerVision — Detection, ByteTrack & Temporal AI Studio</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">BV</div>
+        <div>
+          <h1>BroilerVision Studio</h1>
+          <p class="subtitle">YOLO Detection &bull; Fixed-Box vs ByteTrack &bull; 8-Frame ResNet-18 + BiLSTM</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="deviceBadge" class="badge badge-neutral">Checking device...</span>
+        <button id="refreshModelsBtn" class="btn btn-ghost btn-sm" title="Rescan .pt models">&#x21bb; Refresh Models</button>
+      </div>
+    </header>
+
+    <!-- Model Hint Banner (shown if no mortality YOLO model is found) -->
+    <div id="modelHint" class="hint-banner hidden"></div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="video" role="tab">
+        &#x1F3AC; Video Pipeline <span class="tab-pill">Fixed / ByteTrack / Side-by-Side</span>
+      </button>
+      <button class="tab-btn" data-tab="image" role="tab">
+        &#x1F5BC;&#xFE0F; Image Detection <span class="tab-pill">YOLO Only</span>
+      </button>
+      <button class="tab-btn" data-tab="models" role="tab">
+        &#x1F9E0; Models <span id="modelCountPill" class="tab-pill">0</span>
+      </button>
+    </nav>
+
+    <!-- ================= VIDEO TAB ================= -->
+    <section id="tab-video" class="tab-panel active">
+      <div class="workspace-grid">
+        <!-- Left Controls Card -->
+        <aside class="card controls-card">
+          <h2>Video Setup</h2>
+
+          <div id="videoDropzone" class="dropzone">
+            <input id="videoInput" type="file" accept="video/*,.mp4,.avi,.mov,.mkv,.webm" hidden />
+            <div class="drop-icon">&#x1F4F9;</div>
+            <p class="drop-title">Drop a video here or <span class="link-text">browse</span></p>
+            <p id="videoFileInfo" class="drop-sub">MP4, AVI, MOV, MKV, WEBM</p>
+          </div>
+
+          <div class="form-group">
+            <label>Tracking Mode</label>
+            <div class="segmented" id="modeGroup">
+              <button type="button" class="seg-btn active" data-mode="side_by_side">Side-by-Side</button>
+              <button type="button" class="seg-btn" data-mode="bytetrack">ByteTrack</button>
+              <button type="button" class="seg-btn" data-mode="fixed">Fixed-Box</button>
+            </div>
+            <small class="help-text">Side-by-Side puts ByteTrack (left) next to Fixed-Box (right) on the same clip.</small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vidDetector">Detector (.pt)</label>
+              <select id="vidDetector"></select>
+            </div>
+            <div class="form-group">
+              <label for="vidClassifier">8-Frame Classifier (.pt)</label>
+              <select id="vidClassifier"></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vidConf">Confidence: <strong id="vidConfVal">0.30</strong></label>
+              <input id="vidConf" type="range" min="0.05" max="0.90" step="0.05" value="0.30" />
+            </div>
+            <div class="form-group">
+              <label for="vidIou">NMS IoU: <strong id="vidIouVal">0.45</strong></label>
+              <input id="vidIou" type="range" min="0.10" max="0.90" step="0.05" value="0.45" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vidFrameStep">Frame Step (8-frame gap)</label>
+              <input id="vidFrameStep" type="number" min="1" max="30" value="5" />
+              <small class="help-text">Lower (e.g. 5) works on short demo clips; training used 15.</small>
+            </div>
+            <div class="form-group">
+              <label for="vidMaxFrames">Max Frames <span class="muted">(0 = all)</span></label>
+              <input id="vidMaxFrames" type="number" min="0" max="5000" step="30" value="240" />
+              <small class="help-text">Cap for fast preview on CPU.</small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vidImgsz">YOLO Image Size</label>
+              <select id="vidImgsz">
+                <option value="640">640 (Fast)</option>
+                <option value="960" selected>960 (Balanced)</option>
+                <option value="1280">1280 (Detailed)</option>
+                <option value="1920">1920 (Native HD)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="vidAlertWin">Alert After (stat windows)</label>
+              <input id="vidAlertWin" type="number" min="1" max="50" value="4" />
+            </div>
+          </div>
+
+          <button id="runVideoBtn" class="btn btn-primary btn-block" disabled>
+            &#x25B6; Run Video Detection &amp; Tracking
+          </button>
+
+          <div class="legend">
+            <span><i class="dot dot-mov"></i>Moving (1)</span>
+            <span><i class="dot dot-stat"></i>Stationary (0)</span>
+            <span><i class="dot dot-alert"></i>Alert Streak</span>
+            <span><i class="dot dot-buf"></i>Buffering (k/8)</span>
+          </div>
+        </aside>
+
+        <!-- Right Output Card -->
+        <main class="card output-card">
+          <div class="card-header">
+            <h2>Annotated Video Output</h2>
+            <div class="header-actions hidden" id="videoDownloads">
+              <a id="downloadVideoBtn" class="btn btn-secondary btn-sm" download>&#x2B07; Download MP4</a>
+              <a id="downloadReportBtn" class="btn btn-ghost btn-sm" download>&#x1F4C4; JSON Report</a>
+            </div>
+          </div>
+
+          <!-- Progress Box -->
+          <div id="videoProgressBox" class="progress-box hidden">
+            <div class="progress-top">
+              <span id="videoProgressMsg">Uploading video...</span>
+              <strong id="videoProgressPct">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="videoProgressFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="videoEmpty" class="empty-state">
+            <div class="empty-icon">&#x1F3A5;</div>
+            <h3>Ready to process video</h3>
+            <p>Upload a broiler video on the left, choose <strong>Side-by-Side</strong>, <strong>ByteTrack</strong>, or <strong>Fixed-Box</strong>, and click Run.</p>
+          </div>
+
+          <!-- Error Box -->
+          <div id="videoError" class="error-box hidden"></div>
+
+          <!-- Player -->
+          <div id="videoResultWrap" class="hidden">
+            <video id="videoPlayer" controls playsinline></video>
+            <div id="videoMetaBar" class="meta-bar"></div>
+            <div id="videoMetricsGrid" class="metrics-grid"></div>
+            <div id="videoTablesWrap" class="tables-wrap"></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ================= IMAGE TAB ================= -->
+    <section id="tab-image" class="tab-panel">
+      <div class="workspace-grid">
+        <aside class="card controls-card">
+          <h2>Image Setup</h2>
+
+          <div id="imageDropzone" class="dropzone">
+            <input id="imageInput" type="file" accept="image/*" hidden />
+            <div class="drop-icon">&#x1F5BC;&#xFE0F;</div>
+            <p class="drop-title">Drop an image here or <span class="link-text">browse</span></p>
+            <p id="imageFileInfo" class="drop-sub">JPG, PNG, WEBP, BMP</p>
+          </div>
+
+          <div class="info-callout">
+            <strong>Single image note:</strong> Uses YOLO detection only. The 8-frame <code>ResNet-18 + BiLSTM</code> model needs motion across frames, so switch to the <strong>Video Pipeline</strong> tab for Stationary vs Moving classification.
+          </div>
+
+          <div class="form-group">
+            <label for="imgDetector">Detector (.pt)</label>
+            <select id="imgDetector"></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="imgConf">Confidence: <strong id="imgConfVal">0.30</strong></label>
+              <input id="imgConf" type="range" min="0.05" max="0.90" step="0.05" value="0.30" />
+            </div>
+            <div class="form-group">
+              <label for="imgIou">NMS IoU: <strong id="imgIouVal">0.45</strong></label>
+              <input id="imgIou" type="range" min="0.10" max="0.90" step="0.05" value="0.45" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="imgSize">YOLO Image Size</label>
+            <select id="imgSize">
+              <option value="640">640 (Fast)</option>
+              <option value="960">960 (Balanced)</option>
+              <option value="1280" selected>1280 (Detailed)</option>
+              <option value="1920">1920 (Native HD)</option>
+            </select>
+          </div>
+
+          <button id="runImageBtn" class="btn btn-primary btn-block" disabled>
+            &#x1F50D; Detect Objects in Image
+          </button>
+        </aside>
+
+        <main class="card output-card">
+          <div class="card-header">
+            <h2>Annotated Image Output</h2>
+            <a id="downloadImageBtn" class="btn btn-secondary btn-sm hidden" download>&#x2B07; Download JPG</a>
+          </div>
+
+          <div id="imageEmpty" class="empty-state">
+            <div class="empty-icon">&#x1F4F7;</div>
+            <h3>Ready to detect</h3>
+            <p>Drop a poultry photo on the left to draw bounding boxes with your YOLO <code>.pt</code> weights.</p>
+          </div>
+
+          <div id="imageError" class="error-box hidden"></div>
+
+          <div id="imageResultWrap" class="hidden">
+            <img id="imagePreview" alt="Detected output" />
+            <div id="imageMetaBar" class="meta-bar"></div>
+            <div id="imageClassChips" class="chip-row"></div>
+            <div id="imageDetTableWrap" class="table-scroll"></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ================= MODELS TAB ================= -->
+    <section id="tab-models" class="tab-panel">
+      <div class="models-grid">
+        <div class="card">
+          <h2>YOLO Detectors</h2>
+          <p class="muted-p">Auto-discovered from project root and <code>webapp/models/</code>.</p>
+          <div id="detectorsList" class="model-list"></div>
+        </div>
+        <div class="card">
+          <h2>Temporal Classifiers (8-Frame)</h2>
+          <p class="muted-p">Used on video tracks to classify <strong>Stationary (0)</strong> vs <strong>Moving (1)</strong>.</p>
+          <div id="classifiersList" class="model-list"></div>
+        </div>
+        <div class="card full-span">
+          <h2>Upload Additional <code>.pt</code> Model</h2>
+          <p class="muted-p">Drop in extra weights like <code>yolo26l_mortality.pt</code> (from Colab/Drive) for direct single-image dead-broiler detection.</p>
+          <div class="upload-row">
+            <input id="modelUploadInput" type="file" accept=".pt" />
+            <button id="uploadModelBtn" class="btn btn-secondary">Upload to webapp/models/</button>
+            <span id="modelUploadMsg" class="muted"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

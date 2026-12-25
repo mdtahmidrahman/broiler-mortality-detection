@@ -1,0 +1,2 @@
+exp_id,live_mse,dead_mse,roc_auc,pr_auc
+E6_dwconv_autoencoder,0.00414,0.00274,0.3034,0.3825

@@ -1,0 +1,391 @@
+{
+  "mode": "side_by_side",
+  "frames_processed": 240,
+  "total_video_frames": 716,
+  "fps": 25.03,
+  "input_resolution": "1920x1080",
+  "output_resolution": "1920x540",
+  "frame_step": 5,
+  "seq_len": 8,
+  "elapsed_sec": 1161.07,
+  "device": "cpu",
+  "classifier_meta": {
+    "hidden": 128,
+    "num_layers": 1,
+    "num_classes": 2,
+    "best_epoch": 13,
+    "monitor": "val_macro_f1",
+    "best_value": 0.9602779358755454
+  },
+  "output_filename": "vid_16ffd58b3367_side_by_side.mp4",
+  "h264_transcoded": true,
+  "bytetrack": {
+    "mode": "ByteTrack",
+    "total_tracks": 152,
+    "evaluated_tracks": 117,
+    "final_moving": 2,
+    "final_stationary": 115,
+    "alert_track_count": 113,
+    "alert_track_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "mean_iou_vs_init_box": 0.79,
+    "top_tracks": [
+      {
+        "track_id": 1,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 2,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 3,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 4,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 5,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 6,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 7,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 8,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 9,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 10,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 11,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 12,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 13,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 14,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 15,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      }
+    ]
+  },
+  "fixed": {
+    "mode": "Fixed-Box",
+    "total_tracks": 102,
+    "evaluated_tracks": 102,
+    "final_moving": 13,
+    "final_stationary": 89,
+    "alert_track_count": 96,
+    "alert_track_ids": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "mean_iou_vs_init_box": 1.0,
+    "top_tracks": [
+      {
+        "track_id": 1,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 2,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 4,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 5,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 6,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 7,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 8,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 9,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 11,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 12,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 13,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 14,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 15,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 16,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 17,
+        "max_stationary_windows": 41,
+        "total_evals": 41,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      }
+    ]
+  },
+  "output_url": "/api/outputs/vid_16ffd58b3367_side_by_side.mp4",
+  "download_url": "/api/outputs/vid_16ffd58b3367_side_by_side.mp4?download=1",
+  "report_url": "/api/outputs/vid_16ffd58b3367_side_by_side.json?download=1"
+}

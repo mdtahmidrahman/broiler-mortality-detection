@@ -1,0 +1,42 @@
+# Large datasets & archives (hosted on Google Drive)
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+data/
+work_datasets/
+work_mvbrotrack/
+
+# Model checkpoints & weights (hosted on Google Drive)
+*.pt
+*.pth
+*.onnx
+*.engine
+webapp/models/*
+!webapp/models/.gitkeep
+
+# Preprocessed array shards & raw caches
+*.npz
+*.npy
+*.cache
+outputs/checkpoints/
+outputs/shards/
+
+# Large raw uploaded demo videos (rendered demo outputs in webapp/outputs/ ARE tracked)
+webapp/uploads/*.mp4
+webapp/uploads/*.avi
+webapp/uploads/*.mov
+webapp/uploads/*.mkv
+
+# Python / Jupyter / OS artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

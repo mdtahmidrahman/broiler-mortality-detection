@@ -1,0 +1,2 @@
+exp_id,healthy_mse,sick_mse,dead_mse,roc_auc_dead,pr_auc_dead,roc_auc_sick
+E6b_same_domain_ae,0.00736,0.0033,0.00425,0.3358,0.772,0.2022

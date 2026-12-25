@@ -1,0 +1,4 @@
+exp_id,model,total_params_M,trainable_params_M,test_macro_f1,test_bal_acc,test_precision,test_recall,ms_per_clip,best_epoch
+E1_resnet18_frozen_bilstm,ResNet18-BiLSTM (frozen),11.83,0.66,0.7438,0.734,0.7591,0.734,3.93,5
+E2a_resnet18_partial_bilstm,ResNet18-BiLSTM (partial),11.83,11.15,0.9335,0.926,0.9422,0.926,6.03,13
+E2b_resnet18_full_bilstm,ResNet18-BiLSTM (full),11.83,11.83,0.9068,0.9045,0.9093,0.9045,6.35,13

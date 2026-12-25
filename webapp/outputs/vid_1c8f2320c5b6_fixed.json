@@ -1,0 +1,209 @@
+{
+  "mode": "fixed",
+  "frames_processed": 60,
+  "total_video_frames": 375,
+  "fps": 30.0,
+  "input_resolution": "1920x1080",
+  "output_resolution": "1280x720",
+  "frame_step": 5,
+  "seq_len": 8,
+  "elapsed_sec": 63.1,
+  "device": "cpu",
+  "classifier_meta": {
+    "hidden": 128,
+    "num_layers": 1,
+    "num_classes": 2,
+    "best_epoch": 13,
+    "monitor": "val_macro_f1",
+    "best_value": 0.9602779358755454
+  },
+  "output_filename": "vid_1c8f2320c5b6_fixed.mp4",
+  "h264_transcoded": true,
+  "bytetrack": null,
+  "fixed": {
+    "mode": "Fixed-Box",
+    "total_tracks": 81,
+    "evaluated_tracks": 81,
+    "final_moving": 1,
+    "final_stationary": 80,
+    "alert_track_count": 80,
+    "alert_track_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "mean_iou_vs_init_box": 1.0,
+    "top_tracks": [
+      {
+        "track_id": 1,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 2,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 3,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 4,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 5,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 6,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 7,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 8,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 9,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 10,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 11,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 12,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 13,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 14,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      },
+      {
+        "track_id": 15,
+        "max_stationary_windows": 5,
+        "total_evals": 5,
+        "last_state": "Stationary",
+        "confidence": 1.0,
+        "alert": true
+      }
+    ]
+  },
+  "output_url": "/api/outputs/vid_1c8f2320c5b6_fixed.mp4",
+  "download_url": "/api/outputs/vid_1c8f2320c5b6_fixed.mp4?download=1",
+  "report_url": "/api/outputs/vid_1c8f2320c5b6_fixed.json?download=1"
+}
